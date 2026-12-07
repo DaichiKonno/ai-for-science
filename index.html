@@ -21,14 +21,14 @@
     <meta property="og:title" content="Paper Interpreter・SciDraft・SciGrant | AI for Science">
     <meta property="og:description" content="Paper Interpreter、SciDraft、SciGrantを提供するAI for Science公式サイト。論文解説、論文執筆、研究費申請書作成をAIで支援します。">
     <meta property="og:url" content="https://daichikonno.github.io/ai-for-science/">
-    <meta property="og:image" content="https://daichikonno.github.io/ai-for-science/og-image.png?v=20261202">
+    <meta property="og:image" content="https://daichikonno.github.io/ai-for-science/og-image.png?v=20261207">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="AI for Science：科学を加速する3つのAI（Paper Interpreter・SciDraft・SciGrant）">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Paper Interpreter・SciDraft・SciGrant | AI for Science">
     <meta name="twitter:description" content="Paper Interpreter、SciDraft、SciGrantを提供するAI for Science公式サイト。論文解説、論文執筆、研究費申請書作成をAIで支援します。">
-    <meta name="twitter:image" content="https://daichikonno.github.io/ai-for-science/og-image.png?v=20261202">
+    <meta name="twitter:image" content="https://daichikonno.github.io/ai-for-science/og-image.png?v=20261207">
     <meta name="twitter:image:alt" content="AI for Science：科学を加速する3つのAI（Paper Interpreter・SciDraft・SciGrant）">
     <script type="application/ld+json">
     {
@@ -51,7 +51,7 @@
                 "inLanguage": "ja",
                 "primaryImageOfPage": {
                     "@type": "ImageObject",
-                    "url": "https://daichikonno.github.io/ai-for-science/og-image.png?v=20261202",
+                    "url": "https://daichikonno.github.io/ai-for-science/og-image.png?v=20261207",
                     "width": 1200,
                     "height": 630
                 }
@@ -189,6 +189,33 @@
 
         .nav-links a:hover {
             color: var(--text-primary);
+        }
+
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-hover);
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .nav-toggle svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .nav-toggle .icon-close,
+        nav.open .nav-toggle .icon-open {
+            display: none;
+        }
+
+        nav.open .nav-toggle .icon-close {
+            display: block;
         }
 
         /* ===== Hero ===== */
@@ -753,6 +780,71 @@
             color: var(--accent-purple);
         }
 
+        /* ===== Book ===== */
+        .book {
+            background: linear-gradient(180deg, #fffaf0 0%, #ffffff 100%);
+            border-top: 1px solid var(--border);
+        }
+
+        .book-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 72px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .book-cover {
+            display: block;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(26, 26, 46, 0.16), 0 4px 12px rgba(26, 26, 46, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .book-cover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 32px 56px rgba(26, 26, 46, 0.2), 0 6px 16px rgba(26, 26, 46, 0.1);
+        }
+
+        .book-cover img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .book-info .section-title {
+            margin-bottom: 12px;
+        }
+
+        .book-subtitle {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .book-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .book-meta span {
+            white-space: nowrap;
+        }
+
+        .book-info .section-desc + .section-desc {
+            margin-top: 16px;
+        }
+
+        .book-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
         /* ===== Vision ===== */
         .vision {
             text-align: center;
@@ -910,8 +1002,29 @@
         }
 
         /* ===== Responsive ===== */
+        @media (max-width: 960px) {
+            .nav-links { gap: 20px; }
+        }
+
         @media (max-width: 768px) {
-            .nav-links { display: none; }
+            nav { padding: 10px 0; }
+            .nav-toggle { display: inline-flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                padding: 4px 24px 12px;
+                background: #ffffff;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 16px 32px rgba(26, 26, 46, 0.08);
+            }
+            nav.open .nav-links { display: flex; }
+            .nav-links a { display: block; padding: 14px 4px; font-size: 1rem; border-bottom: 1px solid var(--border); }
+            .nav-links li:last-child a { border-bottom: none; }
             .stats-grid { grid-template-columns: 1fr; gap: 24px; }
             .stat-item h3 { white-space: normal; font-size: 1.5rem; }
             .product-header { grid-template-columns: 1fr; gap: 40px; }
@@ -922,6 +1035,8 @@
             .about-content { grid-template-columns: 1fr; justify-items: center; text-align: center; }
             .about-links { justify-content: center; }
             .articles-grid { grid-template-columns: 1fr; }
+            .book-content { grid-template-columns: 1fr; gap: 40px; }
+            .book-cover { width: 220px; margin: 0 auto; }
             .section { padding: 80px 0; }
             .product-section { padding: 80px 0; }
         }
@@ -945,12 +1060,17 @@
     <nav>
         <div class="container">
             <div class="nav-logo">AI for Science</div>
-            <ul class="nav-links">
+            <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-links">
+                <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+                <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+            </button>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#paper-interpreter">Paper Interpreter</a></li>
                 <li><a href="#scidraft">SciDraft</a></li>
                 <li><a href="#scigrant">SciGrant</a></li>
                 <li><a href="#workflow">使い方</a></li>
                 <li><a href="#articles">note記事</a></li>
+                <li><a href="#book">書籍</a></li>
                 <li><a href="#about">開発者</a></li>
             </ul>
         </div>
@@ -1110,9 +1230,9 @@
                 <div>
                     <div class="product-icon green"><img src="sg-icon.png" alt="SciGrant"></div>
                     <div class="section-label" style="color: var(--accent-green);">SciGrant <span class="pricing-badge paid-green">有料</span></div>
-                    <h2 class="section-title">研究アイデアを、<br>研究申請書ドラフトに。</h2>
+                    <h2 class="section-title">研究アイデアを、<br>研究費申請書ドラフトに。</h2>
                     <p class="section-desc">
-                        募集要項と申請書テンプレートを指定するだけで、研究申請書ドラフトを対話形式で完成。<br>
+                        募集要項と申請書テンプレートを指定するだけで、研究費申請書ドラフトを対話形式で完成。<br>
                         科研費・学振・JST・CREST・さきがけ・ムーンショット・AMED・NEDO・財団系・学内助成・国際グラントなど、幅広い制度に対応します。
                     </p>
                     <div class="pricing-note green">
@@ -1172,7 +1292,7 @@
                 <div class="workflow-step">
                     <div class="step-number green">3</div>
                     <h3>解説 / 執筆</h3>
-                    <p>Paper Interpreterは論文解説、SciDraftは論文ドラフト執筆、SciGrantは研究申請書ドラフト執筆を行います。</p>
+                    <p>Paper Interpreterは論文解説、SciDraftは論文ドラフト執筆、SciGrantは研究費申請書ドラフト執筆を行います。</p>
                 </div>
             </div>
         </div>
@@ -1202,10 +1322,40 @@
                 </a>
                 <a href="https://note.com/daichi_konno/n/nce0dcb74b44d" target="_blank" class="article-card">
                     <div class="card-label green">SciGrant</div>
-                    <h3>研究計画書ドラフト執筆AI「SciGrant」の使い方</h3>
+                    <h3>研究費申請書執筆AI「SciGrant」の使い方</h3>
                     <p>募集要項とテンプレートを指定するだけで申請書ドラフトを執筆。<br>SciGrantの利用登録URL・利用方法は<br>こちらの記事に記載しています。</p>
                     <span class="card-link">記事を読む →</span>
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book -->
+    <section id="book" class="section book">
+        <div class="container">
+            <div class="book-content fade-in">
+                <a href="https://www.amazon.co.jp/dp/4065462401" target="_blank" class="book-cover">
+                    <img src="book-cover.jpg" alt="『研究者のための生成AI活用ガイド』の書影" width="600" height="851" loading="lazy">
+                </a>
+                <div class="book-info">
+                    <div class="section-label" style="color: var(--accent-blue);">BOOK</div>
+                    <h2 class="section-title">研究者のための<br>生成AI活用ガイド</h2>
+                    <p class="book-subtitle">論文を読む・書く・発表する・研究費を得る</p>
+                    <p class="book-meta"><span>紺野大地 著</span> ／ <span>講談社サイエンティフィク</span> ／ <span>2026年12月24日発売</span></p>
+                    <p class="section-desc">
+                        論文の検索・読解、論文執筆、研究費申請書の執筆、データ解析、スライド作成、CodexやClaude CodeなどのAIエージェントの活用まで、科学研究における生成AI活用法を体系的にまとめた一冊です。
+                    </p>
+                    <p class="section-desc">
+                        購入者限定ページでは、本書のプロンプトをコピーして使えるほか、SciDraft・SciGrantの期間限定無料利用権（2027年1月31日まで）などの特典を用意しています。
+                    </p>
+                    <div class="book-buttons">
+                        <a href="https://www.amazon.co.jp/dp/4065462401" target="_blank" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            Amazonで見る
+                        </a>
+                        <a href="https://note.com/daichi_konno/n/n4a48d7801446" target="_blank" class="btn btn-outline">出版告知のnote記事を読む</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1233,7 +1383,7 @@
                     <h3>紺野大地（Daichi Konno）</h3>
                     <p class="title">MD, PhD — 医師・神経科学者</p>
                     <p>
-                        東京大学医学部卒。東大医学部附属病院老年病科医師、池谷裕二研究室（東京大学）薬学部研究員。株式会社Neuroad Founder/CEO。専門は脳、人工知能、老化。2つのライフテーマがあり、1つは脳AI融合を通じた人間がより幸せに生きる方法の探究。もう1つは、生成AIの活用による科学研究そのものの加速。論文解説AI「Paper Interpreter」、論文執筆AI「SciDraft」、研究申請書執筆AI「SciGrant」を開発・公開。
+                        東京大学医学部卒。東大医学部附属病院老年病科医師、池谷裕二研究室（東京大学）薬学部研究員。株式会社Neuroad Founder/CEO。専門は脳、人工知能、老化。2つのライフテーマがあり、1つは脳AI融合を通じた人間がより幸せに生きる方法の探究。もう1つは、生成AIの活用による科学研究そのものの加速。論文解説AI「Paper Interpreter」、論文執筆AI「SciDraft」、研究費申請書執筆AI「SciGrant」を開発・公開。
                     </p>
                     <p>
                         2026年12月に<a href="https://www.amazon.co.jp/dp/4065462401" target="_blank" style="color: var(--accent-blue); text-decoration: none; font-weight: 500;">『研究者のための生成AI活用ガイド』</a>を出版。もう一冊の著書<a href="https://www.amazon.co.jp/dp/4065265150" target="_blank" style="color: var(--accent-blue); text-decoration: none; font-weight: 500;">『脳と人工知能をつないだら、人間の能力はどこまで拡張できるのか』</a>（講談社）はNewton誌<a href="https://www.newtonpress.co.jp/newton/back/bk_2024/bk_202402.html" target="_blank" style="color: var(--accent-blue); text-decoration: none; font-weight: 500;">「永久保存版 科学の名著」</a>および理化学研究所<a href="https://kagakudo100.jp/lineup-masterpiece" target="_blank" style="color: var(--accent-blue); text-decoration: none; font-weight: 500;">「科学道100冊 傑作選」</a>に選出。Xフォロワー7万人超。
@@ -1301,6 +1451,18 @@
                 nav.style.background = 'rgba(255, 255, 255, 0.85)';
             }
         });
+
+        // Mobile menu
+        const navToggle = document.querySelector('.nav-toggle');
+        const setMenu = (open) => {
+            nav.classList.toggle('open', open);
+            navToggle.setAttribute('aria-expanded', String(open));
+            navToggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+        };
+        navToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
+        document.addEventListener('click', (event) => { if (!nav.contains(event.target)) setMenu(false); });
     </script>
 
 </body>
