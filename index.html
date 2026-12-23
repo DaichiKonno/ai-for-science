@@ -1078,6 +1078,9 @@
             transform: translateY(0);
         }
     </style>
+    <link rel="stylesheet" href="demos/player.css">
+    <script defer src="demos/player.js"></script>
+    <noscript><style>.fade-in { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
@@ -1178,9 +1181,13 @@
                     </div>
                     <a class="chapter-link" data-chapter="paper" href="#book"><span>論文の主張を図表で確かめるには？</span><span>書籍の紹介を見る（第4章）↓</span></a>
                 </div>
-                <div class="product-visual" style="padding: 0; overflow: hidden;">
-                    <img src="pi-screenshot.png" alt="Paper Interpreter の使用例" style="width: 100%; display: block; border-radius: 20px;">
-                </div>
+                <figure class="product-visual demo" data-seconds="12" data-steps='[[0,"論文のPDFを読み込む"],[1.65,"原題・日本語訳と要旨を確認"],[7.8,"研究の限界と応用例を読む"]]'>
+                    <figcaption><span class="demo-caption">PDFから論文の要点を読み解く</span><span class="demo-count">操作デモ</span></figcaption>
+                    <video controls muted playsinline loop preload="none" width="1092" height="1066"
+                           poster="demos/pi.jpg" src="demos/pi.mp4" aria-label="Paper Interpreterの操作デモ（無音・抜粋）。論文のPDFを読み込む。原題・日本語訳と要旨を確認。研究の限界と応用例を読む。">
+                        <img src="pi-screenshot.png" loading="lazy" alt="Paper Interpreterの使用例">
+                    </video>
+                </figure>
             </div>
 
             <div class="features-grid fade-in">
@@ -1225,9 +1232,13 @@
                     </div>
                     <a class="chapter-link" data-chapter="scidraft" href="#book"><span>研究資料から論文の初稿を作るには？</span><span>書籍の紹介を見る（第8章）↓</span></a>
                 </div>
-                <div class="product-visual" style="padding: 0; overflow: hidden;">
-                    <img src="sd-screenshot.png" alt="SciDraft の使用例" style="width: 100%; display: block; border-radius: 20px;">
-                </div>
+                <figure class="product-visual demo" data-seconds="13" data-steps='[[0,"研究計画書の内容を確認"],[2.7,"執筆言語に日本語を選ぶ"],[5.9,"序論の第1段落を確認"]]'>
+                    <figcaption><span class="demo-caption">研究計画書から論文の初稿を作る</span><span class="demo-count">操作デモ</span></figcaption>
+                    <video controls muted playsinline loop preload="none" width="1092" height="1066"
+                           poster="demos/sd.jpg" src="demos/sd.mp4" aria-label="SciDraftの操作デモ（無音・抜粋）。研究計画書の内容を確認。執筆言語に日本語を選ぶ。序論の第1段落を確認。">
+                        <img src="sd-screenshot.png" loading="lazy" alt="SciDraftの使用例">
+                    </video>
+                </figure>
             </div>
 
             <div class="features-grid fade-in">
@@ -1272,9 +1283,13 @@
                     </div>
                     <a class="chapter-link" data-chapter="scigrant" href="#book"><span>研究の着想を申請書にまとめるには？</span><span>書籍の紹介を見る（第7章）↓</span></a>
                 </div>
-                <div class="product-visual" style="padding: 0; overflow: hidden;">
-                    <img src="sg-screenshot.jpg" alt="SciGrant の使用例" style="width: 100%; display: block; border-radius: 20px;">
-                </div>
+                <figure class="product-visual demo" data-seconds="16" data-steps='[[0,"申請項目と文字数を整理"],[6,"研究の背景と問いを文章に"],[12,"研究目的と独自性を確認"]]'>
+                    <figcaption><span class="demo-caption">募集要項から申請書の本文を作る</span><span class="demo-count">操作デモ</span></figcaption>
+                    <video controls muted playsinline loop preload="none" width="1092" height="1066"
+                           poster="demos/sg.jpg" src="demos/sg.mp4" aria-label="SciGrantの操作デモ（無音・抜粋）。申請項目と文字数を整理。研究の背景と問いを文章に。研究目的と独自性を確認。">
+                        <img src="sg-screenshot.jpg" loading="lazy" alt="SciGrantの使用例">
+                    </video>
+                </figure>
             </div>
 
             <div class="features-grid fade-in">
