@@ -10,7 +10,9 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
 
-        gtag('config', 'G-CJ6H66G43T');
+        if (location.hostname === 'daichikonno.github.io') {
+            gtag('config', 'G-CJ6H66G43T');
+        }
     </script>
     <title>Paper Interpreter・SciDraft・SciGrant | AI for Science</title>
     <meta name="description" content="Paper Interpreter、SciDraft、SciGrantを提供するAI for Science公式サイト。論文解説、論文執筆、研究費申請書作成をAIで支援します。">
@@ -781,7 +783,30 @@
         }
 
         /* ===== Book ===== */
+        .chapter-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: #664918;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: #b79b68;
+            line-height: 1.9;
+        }
+
+        .chapter-link span {
+            display: inline-block;
+            margin-inline-end: 0.5em;
+        }
+
+        .chapter-link:hover, .chapter-link:focus-visible {
+            color: var(--text-primary);
+            text-decoration-color: currentColor;
+        }
+
         .book {
+            scroll-margin-top: 64px;
             background: linear-gradient(180deg, #fffaf0 0%, #ffffff 100%);
             border-top: 1px solid var(--border);
         }
@@ -1151,6 +1176,7 @@
                             note記事を読む
                         </a>
                     </div>
+                    <a class="chapter-link" data-chapter="paper" href="#book"><span>論文の主張を図表で確かめるには？</span><span>書籍の紹介を見る（第4章）↓</span></a>
                 </div>
                 <div class="product-visual" style="padding: 0; overflow: hidden;">
                     <img src="pi-screenshot.png" alt="Paper Interpreter の使用例" style="width: 100%; display: block; border-radius: 20px;">
@@ -1197,6 +1223,7 @@
                             note記事で詳細を見る →
                         </a>
                     </div>
+                    <a class="chapter-link" data-chapter="scidraft" href="#book"><span>研究資料から論文の初稿を作るには？</span><span>書籍の紹介を見る（第8章）↓</span></a>
                 </div>
                 <div class="product-visual" style="padding: 0; overflow: hidden;">
                     <img src="sd-screenshot.png" alt="SciDraft の使用例" style="width: 100%; display: block; border-radius: 20px;">
@@ -1243,6 +1270,7 @@
                             note記事で詳細を見る →
                         </a>
                     </div>
+                    <a class="chapter-link" data-chapter="scigrant" href="#book"><span>研究の着想を申請書にまとめるには？</span><span>書籍の紹介を見る（第7章）↓</span></a>
                 </div>
                 <div class="product-visual" style="padding: 0; overflow: hidden;">
                     <img src="sg-screenshot.jpg" alt="SciGrant の使用例" style="width: 100%; display: block; border-radius: 20px;">
@@ -1341,6 +1369,7 @@
                     <div class="section-label" style="color: var(--accent-blue);">BOOK</div>
                     <h2 class="section-title">研究者のための<br>生成AI活用ガイド</h2>
                     <p class="book-subtitle">論文を読む・書く・発表する・研究費を得る</p>
+                    <p id="book-chapter" class="book-subtitle" hidden></p>
                     <p class="book-meta"><span>紺野大地 著</span> ／ <span>講談社サイエンティフィク</span> ／ <span>2026年12月24日発売</span></p>
                     <p class="section-desc">
                         <strong>科学研究 × 生成AIの決定版</strong>！<br><br>
@@ -1442,6 +1471,37 @@
         }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // The standard outbound click remains the only Amazon total.
+        const chapters = new Map([
+            ['paper', '第4章　論文を読み解く'],
+            ['scidraft', '第8章　論文を書く'],
+            ['scigrant', '第7章　研究計画を立てる・研究費申請書を書く'],
+            ['agent', '第5章　AIエージェントを研究環境に導入する']
+        ]);
+        const detail = document.querySelector('#book-chapter');
+        function showChapter(key) {
+            detail.textContent = chapters.get(key) || '';
+            detail.hidden = !detail.textContent;
+        }
+        function recordBookEvent(name) {
+            if (location.hostname === 'daichikonno.github.io' && typeof gtag === 'function') {
+                gtag('event', name);
+            }
+        }
+        document.querySelectorAll('a[href="#book"]').forEach(link => {
+            link.addEventListener('click', () => {
+                const key = link.dataset.chapter;
+                showChapter(key);
+                if (chapters.has(key)) recordBookEvent('book_from_' + key);
+            });
+        });
+        const originKey = new URLSearchParams(location.search).get('book_ref');
+        if (location.hash === '#book' && chapters.has(originKey)) {
+            showChapter(originKey);
+            const navType = performance.getEntriesByType('navigation')[0]?.type;
+            if (navType === 'navigate') recordBookEvent('book_visit_note_' + originKey);
+        }
 
         // Nav background on scroll
         const nav = document.querySelector('nav');
