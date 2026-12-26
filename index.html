@@ -1026,12 +1026,22 @@
             color: var(--text-primary);
         }
 
+        .help-links { display:flex; align-items:center; flex-wrap:wrap; gap:10px 22px; margin:20px 0; }
+        .help-links a { color:#075d87; font-size:.96rem; font-weight:600; text-underline-offset:4px; }
+        .help-links a:hover, .help-links a:focus-visible { color:#5835a6; }
+        .hero .help-links, footer .help-links { justify-content:center; }
+        .quick-start { margin:38px auto 0; padding:24px 28px; background:white; border:1px solid var(--border); border-radius:18px; }
+        .quick-start p { color:var(--text-secondary); margin-top:8px; }
+        .quick-start .help-links { margin:14px 0 0; }
+        .hero-content { padding-bottom:24px; }
+        .hero-subtitle span { display:inline-block; }
+        [id] { scroll-margin-top:85px; }
         /* ===== Responsive ===== */
-        @media (max-width: 960px) {
-            .nav-links { gap: 20px; }
+        @media (max-width: 1100px) {
+            .nav-links { gap: 16px; }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 920px) {
             nav { padding: 10px 0; }
             .nav-toggle { display: inline-flex; }
             .nav-links {
@@ -1050,6 +1060,9 @@
             nav.open .nav-links { display: flex; }
             .nav-links a { display: block; padding: 14px 4px; font-size: 1rem; border-bottom: 1px solid var(--border); }
             .nav-links li:last-child a { border-bottom: none; }
+            nav.open .nav-links { max-height: calc(100dvh - 60px); overflow-y: auto; }
+        }
+        @media (max-width: 768px) {
             .stats-grid { grid-template-columns: 1fr; gap: 24px; }
             .stat-item h3 { white-space: normal; font-size: 1.5rem; }
             .product-header { grid-template-columns: 1fr; gap: 40px; }
@@ -1097,6 +1110,7 @@
                 <li><a href="#scidraft">SciDraft</a></li>
                 <li><a href="#scigrant">SciGrant</a></li>
                 <li><a href="#workflow">使い方</a></li>
+                <li><a href="faq.html">よくある質問</a></li>
                 <li><a href="#articles">note記事</a></li>
                 <li><a href="#book">書籍</a></li>
                 <li><a href="#about">開発者</a></li>
@@ -1118,8 +1132,8 @@
                     3つのAI
                 </h1>
                 <p class="hero-subtitle">
-                    Paper Interpreter、SciDraft、SciGrantの3つのAIが、<br>
-                    あなたの研究の生産性を劇的に向上させます。
+                    <span>論文を読む、論文を書く、</span><span>研究費を申請する。</span><br>
+                    <span>研究の目的に合わせて</span><span>ツールを選べます。</span>
                 </p>
                 <div class="hero-cta">
                     <a href="https://chatgpt.com/plugins/plugins_6ab31d4a75ac8191b40761bad0759b8a" target="_blank" class="btn btn-primary">
@@ -1134,6 +1148,11 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
                         SciGrant の詳細を見る
                     </a>
+                </div>
+                <div class="help-links">
+                    <a href="faq.html#start">書籍特典・購入済みの方の利用登録</a>
+                    <a href="faq.html#trouble">利用権が認識されないとき</a>
+                    <a href="practice.html">練習資料で試す</a>
                 </div>
             </div>
         </div>
@@ -1180,6 +1199,7 @@
                         </a>
                     </div>
                     <a class="chapter-link" data-chapter="paper" href="#book"><span>論文の主張を図表で確かめるには？</span><span>書籍の紹介を見る（第4章）↓</span></a>
+                    <div class="help-links"><a href="faq.html#paper">PDFの図表が読み取れないとき</a></div>
                 </div>
                 <figure class="product-visual demo" data-seconds="12" data-steps='[[0,"論文のPDFを読み込む"],[1.65,"原題・日本語訳と要旨を確認"],[7.8,"研究の限界と応用例を読む"]]'>
                     <figcaption><span class="demo-caption">PDFから論文の要点を読み解く</span><span class="demo-count">操作デモ</span></figcaption>
@@ -1223,7 +1243,7 @@
                         Introduction から Conclusion まで、論文ドラフトの全セクションを執筆します。
                     </p>
                     <div class="pricing-note">
-                        SciDraftは有料ツールです。ご利用方法・利用登録URLは<a href="https://note.com/daichi_konno/n/n2cc1d0e73e6c" target="_blank">こちらのnote記事</a>に記載しています。
+                        SciDraftの通常版は<a href="https://note.com/daichi_konno/n/n2cc1d0e73e6c" target="_blank">2027年版の有料note</a>から登録します。書籍・セミナーの特典期間中は追加購入不要です。
                     </div>
                     <div style="margin-top: 24px;">
                         <a href="https://note.com/daichi_konno/n/n2cc1d0e73e6c" target="_blank" class="btn btn-secondary">
@@ -1231,6 +1251,7 @@
                         </a>
                     </div>
                     <a class="chapter-link" data-chapter="scidraft" href="#book"><span>研究資料から論文の初稿を作るには？</span><span>書籍の紹介を見る（第8章）↓</span></a>
+                    <div class="help-links"><a href="practice.html#draft">研究計画書から英文を書く練習</a><a href="faq.html#start">利用登録の手順</a></div>
                 </div>
                 <figure class="product-visual demo" data-seconds="13" data-steps='[[0,"研究計画書の内容を確認"],[2.7,"執筆言語に日本語を選ぶ"],[5.9,"序論の第1段落を確認"]]'>
                     <figcaption><span class="demo-caption">研究計画書から論文の初稿を作る</span><span class="demo-count">操作デモ</span></figcaption>
@@ -1274,7 +1295,7 @@
                         科研費・学振・JST・CREST・さきがけ・ムーンショット・AMED・NEDO・財団系・学内助成・国際グラントなど、幅広い制度に対応します。
                     </p>
                     <div class="pricing-note green">
-                        SciGrantは有料ツールです。ご利用方法・利用登録URLは<a href="https://note.com/daichi_konno/n/nce0dcb74b44d" target="_blank">こちらのnote記事</a>に記載しています。
+                        SciGrantの通常版は<a href="https://note.com/daichi_konno/n/nce0dcb74b44d" target="_blank">2027年版の有料note</a>から登録します。書籍・セミナーの特典期間中は追加購入不要です。
                     </div>
                     <div style="margin-top: 24px;">
                         <a href="https://note.com/daichi_konno/n/nce0dcb74b44d" target="_blank" class="btn btn-tertiary">
@@ -1282,6 +1303,7 @@
                         </a>
                     </div>
                     <a class="chapter-link" data-chapter="scigrant" href="#book"><span>研究の着想を申請書にまとめるには？</span><span>書籍の紹介を見る（第7章）↓</span></a>
+                    <div class="help-links"><a href="practice.html#grant">模擬公募で研究目的を書く練習</a><a href="faq.html#start">利用登録の手順</a></div>
                 </div>
                 <figure class="product-visual demo" data-seconds="16" data-steps='[[0,"申請項目と文字数を整理"],[6,"研究の背景と問いを文章に"],[12,"研究目的と独自性を確認"]]'>
                     <figcaption><span class="demo-caption">募集要項から申請書の本文を作る</span><span class="demo-count">操作デモ</span></figcaption>
@@ -1338,6 +1360,11 @@
                     <p>Paper Interpreterは論文解説、SciDraftは論文ドラフト執筆、SciGrantは研究費申請書ドラフト執筆を行います。</p>
                 </div>
             </div>
+            <div class="quick-start">
+                <h3>SciDraft・SciGrantの利用登録でお困りですか？</h3>
+                <p>会員サイトへのログインと利用権の登録は別の手続きです。購入元や特典の登録リンクを開き、製品ごとに登録を完了してから、同じ会員アカウントでプラグインに接続してください。</p>
+                <div class="help-links"><a href="faq.html#book">書籍を購入した方</a><a href="faq.html#note">noteを購入した方</a><a href="faq.html#seminar">セミナー参加者</a><a href="faq.html#trouble">登録済みなのに使えない方</a><a href="faq.html#period">期限・更新</a></div>
+            </div>
         </div>
     </section>
 
@@ -1393,6 +1420,7 @@
                     <p class="section-desc">
                         購入者限定ページでは、本書のプロンプトをコピーして使えるほか、SciDraft・SciGrantの期間限定無料利用権（2027年1月31日まで）などの特典を用意しています。
                     </p>
+                    <div class="help-links"><a href="faq.html#book">書籍の特典を使うには？</a><a href="practice.html">架空の研究で5分練習</a></div>
                     <div class="book-buttons">
                         <a href="https://www.amazon.co.jp/dp/4065462401" target="_blank" class="btn btn-primary">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1471,6 +1499,7 @@
     <!-- Footer -->
     <footer>
         <div class="container">
+            <div class="help-links"><a href="faq.html">よくある質問</a><a href="faq.html#reconnect">プラグインの再接続</a><a href="faq.html#period">利用期限と更新</a><a href="faq.html#contact">お問い合わせ</a></div>
             <p>&copy; 2024-2026 <a href="https://daichikonno.jp" target="_blank">Daichi Konno</a>. Paper Interpreter & SciDraft & SciGrant — AI for Science.</p>
         </div>
     </footer>
