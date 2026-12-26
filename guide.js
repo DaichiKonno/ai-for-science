@@ -19,27 +19,4 @@
   }
   window.addEventListener('hashchange', reveal);
   reveal();
-  for (const card of document.querySelectorAll('figure[data-sample]')) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = '依頼文をコピー';
-    const status = document.createElement('span');
-    status.setAttribute('role','status');
-    button.addEventListener('click', async () => {
-      const prompt = card.querySelector('blockquote');
-      try {
-        await navigator.clipboard.writeText(prompt.textContent.trim());
-        status.textContent = ' コピーしました';
-        if (location.hostname === 'daichikonno.github.io') window.gtag?.('event','sample_copy_'+card.dataset.sample);
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(prompt);
-        const selection = getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        status.textContent = ' 選択した文をコピーしてください';
-      }
-    });
-    card.append(button,status);
-  }
 })();
